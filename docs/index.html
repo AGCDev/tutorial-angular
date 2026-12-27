@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial de Angular: primeros pasos desde cero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tutorial de Angular: primeros pasos desde cero</h1>
+        <p class="subtitulo">Desarrollo de Aplicaciones en Red — UNIR</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#justificacion">1. Justificación</a></li>
+            <li><a href="#instalacion">2. Instalación</a></li>
+            <li><a href="#primeros-pasos">3. Primeros pasos</a></li>
+            <li><a href="#utilizacion">4. Utilización</a></li>
+            <li><a href="#funcionamiento">5. Funcionamiento</a></li>
+            <li><a href="#conclusiones">6. Conclusiones</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- ===================== 1. JUSTIFICACIÓN ===================== -->
+        <section id="justificacion">
+            <h2>1. Justificación del framework</h2>
+
+            <h3>¿Para qué sirve?</h3>
+            <p>
+                Angular es un framework para construir aplicaciones web. Sirve para hacer páginas
+                que no sean solo HTML y CSS estáticos, sino aplicaciones que respondan a las
+                acciones del usuario sin recargar la página. Según la documentación oficial,
+                Angular está mantenido por un equipo de Google y proporciona un conjunto de
+                herramientas, APIs y librerías para simplificar el desarrollo.
+            </p>
+
+            <h3>¿Qué aplicaciones tiene?</h3>
+            <p>
+                Se usa para aplicaciones de una sola página (SPA), paneles de administración,
+                tiendas online y proyectos grandes en general. La documentación oficial destaca
+                que Angular está pensado para aplicaciones que escalan tanto en tamaño de equipo
+                como en tamaño de código.
+            </p>
+
+            <h3>¿Sobre qué lenguajes se apoya?</h3>
+            <p>
+                Angular usa <strong>TypeScript</strong> para la lógica, <strong>HTML</strong>
+                para las plantillas y <strong>CSS</strong> para los estilos. TypeScript es un
+                lenguaje que añade tipos a JavaScript. No es obligatorio dominarlo para empezar,
+                pero ayuda a entender el código.
+            </p>
+
+            <h3>¿Qué prerrequisitos necesita?</h3>
+            <ul>
+                <li><strong>Node.js</strong> versión v20.19.0 o superior.</li>
+                <li>Un editor de texto. En este tutorial se ha usado Visual Studio Code.</li>
+                <li>Un terminal para ejecutar los comandos. En Windows se ha usado PowerShell.</li>
+            </ul>
+        </section>
+
+        <!-- ===================== 2. INSTALACIÓN ===================== -->
+        <section id="instalacion">
+            <h2>2. Instalación</h2>
+
+            <h3>¿Se precisa instalación?</h3>
+            <p>
+                Sí. Hay que instalar Node.js y Angular CLI, que es la herramienta de línea de
+                comandos que permite crear proyectos, generar componentes y ejecutar la aplicación.
+            </p>
+
+            <h4>Paso 1: Instalar Node.js</h4>
+            <p>
+                Descargar Node.js desde su web oficial (versión LTS) y ejecutar el instalador
+                aceptando las opciones por defecto.
+            </p>
+            <p>Comprobar que se ha instalado abriendo PowerShell y escribiendo:</p>
+            <pre><code>node -v</code></pre>
+            <p>
+                Debe aparecer una versión. En este tutorial se ha usado <code>v26.15.1</code>.
+            </p>
+            <img src="capturas/captura-node-version.png" alt="Comprobación de la versión de Node.js en PowerShell">
+
+            <h4>Paso 2: Instalar Angular CLI</h4>
+            <p>En PowerShell:</p>
+            <pre><code>npm install -g @angular/cli</code></pre>
+            <p>
+                La opción <code>-g</code> instala el comando <code>ng</code> de forma global.
+            </p>
+            <p>
+                <strong>Nota para Windows:</strong> si PowerShell muestra un error de política de
+                ejecución de scripts, hay que ejecutar primero:
+            </p>
+            <pre><code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code></pre>
+            <p>
+                Responder <code>S</code> cuando pregunte y volver a ejecutar el comando de
+                instalación.
+            </p>
+            <img src="capturas/captura-instalacion-cli.png" alt="Instalación de Angular CLI en PowerShell">
+
+            <h4>Paso 3: Comprobar la instalación</h4>
+            <pre><code>ng version</code></pre>
+            <p>
+                Si aparece la versión de Angular CLI, la instalación es correcta. En este tutorial
+                se ha usado Angular CLI 22.3.2.
+            </p>
+            <img src="capturas/captura-ng-version.png" alt="Comprobación de la versión de Angular CLI">
+
+            <h3>Versiones necesarias</h3>
+            <p>
+                La documentación de Angular indica que se requiere Node.js v20.19.0 o superior.
+                En este tutorial se ha usado Node.js v26.15.1 y Angular CLI 22.3.2.
+            </p>
+
+            <h3>Rutas y variables de entorno</h3>
+            <p>
+                No es necesario configurar ninguna variable de entorno manualmente. npm se encarga
+                de que el comando <code>ng</code> esté disponible en el terminal después de la
+                instalación global.
+            </p>
+
+            <h3>¿Necesita base de datos?</h3>
+            <p>
+                No. Para este tutorial no se necesita base de datos. Angular es la parte del
+                cliente (frontend) y no requiere una base de datos para el "Hola Mundo".
+            </p>
+        </section>
+
+        <!-- ===================== 3. PRIMEROS PASOS ===================== -->
+        <section id="primeros-pasos">
+            <h2>3. Primeros pasos: "Hola Mundo"</h2>
+
+            <h3>Crear el proyecto</h3>
+            <p>En la terminal, desde la carpeta donde se quiera crear el proyecto, ejecutar:</p>
+            <pre><code>ng new tutorial-angular</code></pre>
+            <p>
+                Durante la creación, Angular hace varias preguntas. En este tutorial se respondió:
+            </p>
+            <ul>
+                <li>¿Habilitar Server-Side Rendering (SSR/SSG)? → <strong>No</strong></li>
+                <li>¿Integrar con herramientas de IA? → <strong>None</strong></li>
+                <li>Formato de estilos → <strong>CSS</strong></li>
+            </ul>
+            <p>
+                El proceso tarda unos minutos porque instala las dependencias necesarias.
+            </p>
+            <img src="capturas/captura-ng-new.png" alt="Creación del proyecto con ng new en PowerShell">
+
+            <h3>Entrar en la carpeta del proyecto</h3>
+            <pre><code>cd tutorial-angular</code></pre>
+            <p>
+                Comprobar que se está en la raíz del proyecto con:
+            </p>
+            <pre><code>pwd</code></pre>
+            <p>
+                La ruta debe terminar en <code>tutorial-angular</code>, no en <code>src</code>.
+                Todos los comandos <code>ng</code> se ejecutan desde la raíz del proyecto.
+            </p>
+
+            <h3>Ejecutar la aplicación</h3>
+            <pre><code>ng serve --open</code></pre>
+            <p>
+                El comando <code>ng serve</code> lanza un servidor de desarrollo, vigila los
+                archivos y recarga el navegador automáticamente cuando se producen cambios.
+                La opción <code>--open</code> abre el navegador en <code>http://localhost:4200/</code>.
+            </p>
+            <p>
+                Si no se abre automáticamente, escribir <code>http://localhost:4200</code> en la
+                barra de direcciones.
+            </p>
+
+            <h3>Ver el resultado</h3>
+            <p>
+                Se muestra la página de bienvenida de Angular:
+            </p>
+            <img src="capturas/captura-pagina-inicial.png" alt="Página de bienvenida de Angular">
+
+            <h3>Modificar el "Hola Mundo"</h3>
+            <p>
+                Abrir el archivo <code>src/app/app.html</code> con Visual Studio Code. Borrar
+                todo su contenido y escribir:
+            </p>
+            <pre><code>&lt;h1&gt;Hola Mundo&lt;/h1&gt;
+&lt;p&gt;Hecho por [Tu Nombre]&lt;/p&gt;</code></pre>
+            <p>
+                Guardar el archivo. El navegador se recarga automáticamente y muestra el nuevo texto.
+            </p>
+            <img src="capturas/captura-hola-mundo.png" alt="Hola Mundo modificado en el navegador">
+        </section>
+
+        <!-- ===================== 4. UTILIZACIÓN ===================== -->
+        <section id="utilizacion">
+            <h2>4. Utilización del framework</h2>
+
+            <h3>¿Cómo empezar a crear una aplicación base?</h3>
+            <p>
+                Lo más básico es crear un <strong>componente</strong>. Según la documentación
+                de Angular, los componentes son los bloques de construcción principales de una
+                aplicación.
+            </p>
+            <p>
+                Para crear un componente desde la raíz del proyecto:
+            </p>
+            <pre><code>ng generate component saludo</code></pre>
+            <p>
+                El comando debe ejecutarse desde la raíz del proyecto (<code>tutorial-angular</code>),
+                no desde dentro de <code>src</code>. Angular lee <code>angular.json</code> y crea
+                los archivos automáticamente en <code>src/app/saludo/</code>.
+            </p>
+            <p>
+                En Angular 22 se crean estos archivos:
+            </p>
+            <ul>
+                <li><code>saludo.ts</code>: la lógica (la clase TypeScript).</li>
+                <li><code>saludo.html</code>: la plantilla HTML.</li>
+                <li><code>saludo.css</code>: los estilos.</li>
+                <li><code>saludo.spec.ts</code>: el archivo de pruebas.</li>
+            </ul>
+            <img src="capturas/captura-generate-component.png" alt="Creación del componente saludo con ng generate component">
+
+            <h3>¿Cómo visualizar los resultados de la ejecución?</h3>
+            <p>
+                Para que el componente se muestre en la página, hay que referenciarlo desde el
+                componente principal. Abrir <code>src/app/app.html</code> y añadir:
+            </p>
+            <pre><code>&lt;app-saludo&gt;&lt;/app-saludo&gt;</code></pre>
+            <p>
+                El selector <code>app-saludo</code> es el nombre que Angular asigna por defecto
+                al componente <code>Saludo</code>. La documentación explica que el selector es
+                el nombre que se usa para referenciar el componente en otra plantilla, como si
+                fuera una etiqueta HTML.
+            </p>
+            <p>
+                <strong>Importante:</strong> en Angular 22 los componentes son
+                <em>standalone</em> (autónomos). Para que <code>&lt;app-saludo&gt;</code>
+                funcione, hay que importar <code>Saludo</code> en <code>src/app/app.ts</code> y
+                añadirlo al array <code>imports</code> del decorador <code>@Component</code>:
+            </p>
+            <pre><code>import { Saludo } from './saludo/saludo';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, Saludo],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+}</code></pre>
+            <p>
+                Si no se añade a <code>imports</code>, Angular muestra el error
+                <code>NG8001: 'app-saludo' is not a known element</code>.
+            </p>
+
+            <h3>Ejemplo sencillo: mostrar una variable</h3>
+            <p>
+                Abrir <code>src/app/saludo/saludo.ts</code>. Dentro de la clase, añadir una
+                propiedad:
+            </p>
+            <pre><code>nombre: string = "Estudiante de UNIR";</code></pre>
+            <p>
+                Abrir <code>src/app/saludo/saludo.html</code>, borrar lo que haya y escribir:
+            </p>
+            <pre><code>&lt;p&gt;Hola, {{ nombre }}&lt;/p&gt;</code></pre>
+            <p>
+                Las dobles llaves <code>{{ }}</code> son la sintaxis de interpolación de Angular
+                para mostrar el valor de una variable en la plantilla.
+            </p>
+            <p>
+                Guardar y volver al navegador. Se verá el texto "Hola, Estudiante de UNIR"
+                dentro del componente.
+            </p>
+            <img src="capturas/captura-componente-saludo.png" alt="Componente saludo mostrando una variable">
+        </section>
+
+        <!-- ===================== 5. FUNCIONAMIENTO ===================== -->
+        <section id="funcionamiento">
+            <h2>5. Explicación del funcionamiento del framework</h2>
+
+            <h3>¿Actúa sobre páginas, ficheros, secciones?</h3>
+            <p>
+                Angular organiza la aplicación en <strong>componentes</strong>. Cada componente
+                representa una parte de la página y tiene su propia lógica, plantilla y estilos.
+            </p>
+            <p>Un componente tiene estos elementos principales:</p>
+            <ul>
+                <li>Un <strong>decorador <code>@Component</code></strong> con configuración (selector, plantilla, estilos).</li>
+                <li>Una <strong>plantilla HTML</strong> que controla lo que se renderiza en el DOM.</li>
+                <li>Un <strong>selector</strong> que define cómo se usa el componente en HTML.</li>
+                <li>Una <strong>clase TypeScript</strong> con el comportamiento.</li>
+            </ul>
+            <p>
+                El componente principal se llama <code>App</code> y su plantilla es
+                <code>app.html</code>. Dentro de esa plantilla se van colocando los demás
+                componentes.
+            </p>
+
+            <h3>¿Cómo se editan/modifican los ficheros que actúan en el framework?</h3>
+            <p>
+                Los archivos se editan con cualquier editor de texto. Con <code>ng serve</code>
+                en ejecución, Angular vigila los archivos y recarga el navegador automáticamente
+                al guardar cambios.
+            </p>
+            <p>
+                Para parar el servidor de desarrollo, pulsar <code>Ctrl + C</code> en la terminal
+                y responder <code>S</code> si pregunta. Para volver a lanzarlo, ejecutar de nuevo
+                <code>ng serve --open</code>.
+            </p>
+
+            <h3>¿Cómo se referencian los ficheros creados desde otras aplicaciones?</h3>
+            <p>
+                En Angular, los componentes se referencian entre sí mediante el <strong>selector</strong>.
+                Por ejemplo, el componente <code>Saludo</code> tiene el selector
+                <code>app-saludo</code>. Para usarlo dentro de otra plantilla, se escribe
+                <code>&lt;app-saludo&gt;&lt;/app-saludo&gt;</code>.
+            </p>
+            <p>
+                Cuando Angular encuentra esa etiqueta en una plantilla, instancia el componente
+                correspondiente y renderiza su contenido dentro de esa etiqueta.
+            </p>
+        </section>
+
+        <!-- ===================== 6. CONCLUSIONES ===================== -->
+        <section id="conclusiones">
+            <h2>6. Conclusiones</h2>
+            <p>
+                Este tutorial ha cubierto los primeros pasos con Angular: instalación del entorno
+                (Node.js y Angular CLI), creación de un proyecto, ejecución de la aplicación,
+                modificación del componente principal y creación de un componente sencillo con
+                una variable mostrada en pantalla.
+            </p>
+            <p>
+                Lo que más ha costado ha sido entender la estructura de archivos y el concepto
+                de componente. Al principio parece que hay demasiados archivos para algo tan
+                simple, pero una vez que se ve funcionando y se entiende que cada componente
+                separa lógica, plantilla y estilos, tiene más sentido.
+            </p>
+            <p>
+                También ha sido importante entender que en Angular 22 los componentes son
+                <em>standalone</em> y hay que importarlos explícitamente en el componente padre
+                para poder usarlos en su plantilla. Sin esa importación, Angular muestra el error
+                <code>NG8001</code>.
+            </p>
+            <p>
+                El tutorial se queda en un nivel inicial. Angular tiene muchas más características
+                (rutas, servicios, formularios, peticiones HTTP), pero para empezar a entender
+                cómo se organiza una aplicación y cómo se muestran datos en pantalla, estos pasos
+                son suficientes.
+            </p>
+            <p>
+                <strong>Limitaciones:</strong> no se ha usado base de datos ni conexión con un
+                backend. Tampoco se han usado rutas ni formularios. Como siguiente paso, sería
+                interesante probar a hacer una pequeña lista de tareas con un formulario.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Tutorial realizado para la asignatura Desarrollo de Aplicaciones en Red — UNIR</p>
+    </footer>
+
+</body>
+</html>

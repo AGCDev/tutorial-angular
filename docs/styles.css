@@ -1,0 +1,137 @@
+/* ===== Estilos generales ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* ===== Cabecera ===== */
+header {
+    background-color: #dd0031;
+    color: white;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.subtitulo {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ===== Navegación ===== */
+nav {
+    background-color: #333;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: #dd0031;
+}
+
+/* ===== Secciones ===== */
+section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #dd0031;
+    border-bottom: 2px solid #dd0031;
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #555;
+    margin-top: 25px;
+}
+
+h4 {
+    color: #666;
+    margin-top: 20px;
+}
+
+/* ===== Código ===== */
+code {
+    background-color: #eee;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.95em;
+}
+
+pre {
+    background-color: #2d2d2d;
+    color: #f0f0f0;
+    padding: 12px;
+    border-radius: 4px;
+    overflow-x: auto;
+    border-left: 4px solid #dd0031;
+}
+
+pre code {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* ===== Listas ===== */
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 5px;
+}
+
+/* ===== Imágenes ===== */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin: 15px 0;
+    display: block;
+}
+
+/* ===== Pie de página ===== */
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ccc;
+}
